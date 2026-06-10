@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Patient Comprehensive Report - Osman Muslim Dental Clinic</title>
+        <style>
+            @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+            
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: 'Inter', sans-serif;
+            }
+            
+            body {
+                background: #F8F9FA;
+                padding: 40px 20px;
+            }
+            
+            .report-container {
+                max-width: 1200px;
+                margin: 0 auto;
+                background: white;
+                border-radius: 30px;
+                box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+                overflow: hidden;
+            }
+            
+            .report-header {
+                background: linear-gradient(135deg, #1A5276, #3498DB);
+                padding: 40px 50px;
+                color: white;
+                position: relative;
+            }
+            
+            .report-header::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                height: 5px;
+                background: #F39C12;
+            }
+            
+            .clinic-name {
+                font-size: 28px;
+                font-weight: 800;
+                margin-bottom: 5px;
+            }
+            
+            .report-title {
+                font-size: 22px;
+                font-weight: 500;
+                opacity: 0.9;
+                margin-bottom: 20px;
+            }
+            
+            .patient-badge {
+                background: rgba(255,255,255,0.15);
+                padding: 20px 25px;
+                border-radius: 20px;
+                backdrop-filter: blur(10px);
+                border: 1px solid rgba(255,255,255,0.2);
+                margin-top: 20px;
+            }
+            
+            .badge-item {
+                display: inline-block;
+                margin-right: 30px;
+            }
+            
+            .badge-label {
+                font-size: 14px;
+                opacity: 0.8;
+                margin-bottom: 5px;
+            }
+            
+            .badge-value {
+                font-size: 18px;
+                font-weight: 700;
+            }
+            
+            .report-content {
+                padding: 40px 50px;
+            }
+            
+            .section {
+                margin-bottom: 40px;
+                border-bottom: 2px solid #F8F9FA;
+                padding-bottom: 30px;
+            }
+            
+            .section:last-child {
+                border-bottom: none;
+            }
+            
+            .section-title {
+                font-size: 24px;
+                font-weight: 700;
+                color: #1A5276;
+                margin-bottom: 25px;
+                position: relative;
+                padding-left: 20px;
+            }
+            
+            .section-title::before {
+                content: '';
+                position: absolute;
+                left: 0;
+                top: 0;
+                bottom: 0;
+                width: 6px;
+                background: #F39C12;
+                border-radius: 3px;
+            }
+            
+            .info-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 20px;
+                margin-bottom: 20px;
+            }
+            
+            .info-card {
+                background: #F8F9FA;
+                padding: 20px;
+                border-radius: 15px;
+                border-left: 4px solid #3498DB;
+            }
+            
+            .info-label {
+                font-size: 14px;
+                color: #2C3E50;
+                opacity: 0.7;
+                margin-bottom: 8px;
+            }
+            
+            .info-value {
+                font-size: 18px;
+                font-weight: 700;
+                color: #1A5276;
+            }
+            
+            .warning-box {
+                background: #FEF9E7;
+                border-left: 6px solid #F39C12;
+                padding: 20px 25px;
+                border-radius: 15px;
+                margin-bottom: 25px;
+            }
+            
+            .warning-title {
+                color: #B03A2E;
+                font-weight: 700;
+                font-size: 18px;
+                margin-bottom: 8px;
+            }
+            
+            .tooth-grid {
+                display: grid;
+                grid-template-columns: repeat(8, 1fr);
+                gap: 8px;
+                margin: 20px 0;
+            }
+            
+            .tooth-item {
+                background: white;
+                border: 2px solid #3498DB;
+                border-radius: 10px;
+                padding: 8px;
+                text-align: center;
+                font-weight: 700;
+                font-size: 14px;
+                transition: all 0.3s;
+            }
+            
+            .tooth-item.normal { border-color: #27AE60; background: #E8F6F3; }
+            .tooth-item.problem { border-color: #E74C3C; background: #FDEDEC; }
+            .tooth-item.treated { border-color: #3498DB; background: #EBF5FB; }
+            .tooth-item.missing { border-color: #7F8C8D; background: #F2F3F4; }
+            .tooth-item.treatment { border-color: #E74C3C; background: #FDEDEC; border-width: 3px; }
+            
+            .financial-stats {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 15px;
+                margin-bottom: 30px;
+            }
+            
+            .stat-card {
+                background: #1A5276;
+                color: white;
+                padding: 20px;
+                border-radius: 15px;
+                text-align: center;
+            }
+            
+            .stat-label {
+                font-size: 14px;
+                opacity: 0.8;
+                margin-bottom: 8px;
+            }
+            
+            .stat-value {
+                font-size: 24px;
+                font-weight: 700;
+            }
+            
+            .stat-unit {
+                font-size: 12px;
+                opacity: 0.7;
+                margin-top: 5px;
+            }
+            
+            .table {
+                width: 100%;
+                border-collapse: collapse;
+                margin: 20px 0;
+            }
+            
+            .table th {
+                background: #1A5276;
+                color: white;
+                padding: 12px;
+                font-weight: 500;
+                text-align: center;
+            }
+            
+            .table td {
+                padding: 12px;
+                border-bottom: 1px solid #F8F9FA;
+                text-align: center;
+            }
+            
+            .table tr:nth-child(even) {
+                background: #F8F9FA;
+            }
+            
+            .footer {
+                background: #1A5276;
+                color: white;
+                padding: 30px 50px;
+                text-align: center;
+                margin-top: 30px;
+            }
+            
+            .footer-text {
+                opacity: 0.8;
+                font-size: 14px;
+                margin-top: 10px;
+            }
+            
+            .signature {
+                margin-top: 30px;
+                padding-top: 20px;
+                border-top: 2px dashed #F39C12;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+            
+            @media print {
+                body {
+                    background: white;
+                    padding: 0;
+                }
+                .report-container {
+                    box-shadow: none;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="report-container">
+            <div class="report-header">
+                <div class="clinic-name">🦷 Osman Muslim Dental Clinic</div>
+                <div class="report-title">Complete Integrated Report | Date: 2026/05/27 - 01:06</div>
+                
+                <div class="patient-badge">
+                    <div class="badge-item">
+                        <div class="badge-label">Patient Name</div>
+                        <div class="badge-value">djflsdjf dsjfldsjf</div>
+                    </div>
+                    <div class="badge-item">
+                        <div class="badge-label">Patient ID</div>
+                        <div class="badge-value">#1</div>
+                    </div>
+                    <div class="badge-item">
+                        <div class="badge-label">Age / Gender</div>
+                        <div class="badge-value">25 years / Male</div>
+                    </div>
+                    <div class="badge-item">
+                        <div class="badge-label">Phone</div>
+                        <div class="badge-value">04932840832</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="report-content">
+    
+                <div class="section">
+                    <div class="section-title">📋 Basic Information & Contact</div>
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <div class="info-label">Full Name</div>
+                            <div class="info-value">djflsdjf dsjfldsjf</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-label">National ID</div>
+                            <div class="info-value">48383</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-label">Age</div>
+                            <div class="info-value">25 years</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-label">Phone Number</div>
+                            <div class="info-value">04932840832</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-label">Next Visit</div>
+                            <div class="info-value">2026-04-30 at 01:30</div>
+                        </div>
+                    </div>
+                </div>
+    
+                <div class="section">
+                    <div class="section-title">🏥 Health Questionnaire</div>
+    
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <div class="info-label">Allergies</div>
+                            <div class="info-value">Not recorded</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-label">Current Medications</div>
+                            <div class="info-value">No medications recorded</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-label">Last Updated</div>
+                            <div class="info-value">---</div>
+                        </div>
+                    </div>
+    </div>
+                <div class="section">
+                    <div class="section-title">🦷 Dental Chart & Status</div>
+                    
+                    <div class="info-grid" style="grid-template-columns: repeat(4, 1fr);">
+                        <div class="stat-card" style="background: #1A5276;">
+                            <div class="stat-label">Total Recorded</div>
+                            <div class="stat-value">3</div>
+                        </div>
+                        <div class="stat-card" style="background: #E74C3C;">
+                            <div class="stat-label">In Treatment</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat-card" style="background: #27AE60;">
+                            <div class="stat-label">Treated</div>
+                            <div class="stat-value">1</div>
+                        </div>
+                        <div class="stat-card" style="background: #7F8C8D;">
+                            <div class="stat-label">Missing</div>
+                            <div class="stat-value">2</div>
+                        </div>
+                    </div>
+
+                    <div style="margin: 30px 0;">
+                        <h4 style="margin-bottom: 15px;">🔹 Upper Jaw</h4>
+                        <div class="tooth-grid">
+    <div class="tooth-item missing">1</div><div class="tooth-item treated">2</div><div class="tooth-item ">3</div><div class="tooth-item missing">4</div><div class="tooth-item ">5</div><div class="tooth-item ">6</div><div class="tooth-item ">7</div><div class="tooth-item ">8</div><div class="tooth-item ">9</div><div class="tooth-item ">10</div><div class="tooth-item ">11</div><div class="tooth-item ">12</div><div class="tooth-item ">13</div><div class="tooth-item ">14</div><div class="tooth-item ">15</div><div class="tooth-item ">16</div>
+                        </div>
+                        
+                        <h4 style="margin: 20px 0 15px;">🔸 Lower Jaw</h4>
+                        <div class="tooth-grid">
+    <div class="tooth-item ">17</div><div class="tooth-item ">18</div><div class="tooth-item ">19</div><div class="tooth-item ">20</div><div class="tooth-item ">21</div><div class="tooth-item ">22</div><div class="tooth-item ">23</div><div class="tooth-item ">24</div><div class="tooth-item ">25</div><div class="tooth-item ">26</div><div class="tooth-item ">27</div><div class="tooth-item ">28</div><div class="tooth-item ">29</div><div class="tooth-item ">30</div><div class="tooth-item ">31</div><div class="tooth-item ">32</div>
+                        </div>
+                        
+                        <div style="display: flex; gap: 20px; margin-top: 20px; flex-wrap: wrap;">
+                            <span><span style="display: inline-block; width: 15px; height: 15px; background: #27AE60; border-radius: 3px;"></span> Normal</span>
+                            <span><span style="display: inline-block; width: 15px; height: 15px; background: #E74C3C; border-radius: 3px;"></span> Problem</span>
+                            <span><span style="display: inline-block; width: 15px; height: 15px; background: #3498DB; border-radius: 3px;"></span> Treated</span>
+                            <span><span style="display: inline-block; width: 15px; height: 15px; background: #7F8C8D; border-radius: 3px;"></span> Missing</span>
+                            <span><span style="display: inline-block; width: 15px; height: 15px; background: #E74C3C; border-radius: 3px; border: 2px solid #C0392B;"></span> Current Treatment</span>
+                        </div>
+                    </div>
+    
+                    <h4 style="margin: 20px 0;">📋 Tooth Details</h4>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Number</th>
+                                <th>Status</th>
+                                <th>Notes</th>
+                                <th>Current Treatment</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+    
+                            <tr>
+                                <td><strong>1</strong></td>
+                                <td>Missing</td>
+                                <td></td>
+                                <td>✅ No</td>
+                                <td>2026-05-22</td>
+                            </tr>
+    
+                            <tr>
+                                <td><strong>2</strong></td>
+                                <td>Crown</td>
+                                <td></td>
+                                <td>✅ No</td>
+                                <td>2026-04-18</td>
+                            </tr>
+    
+                            <tr>
+                                <td><strong>4</strong></td>
+                                <td>Missing</td>
+                                <td></td>
+                                <td>✅ No</td>
+                                <td>2026-04-23</td>
+                            </tr>
+    
+                        </tbody>
+                    </table>
+    </div>
+                <div class="section">
+                    <div class="section-title">💰 Financial Statement</div>
+                    
+                    <div class="financial-stats">
+                        <div class="stat-card" style="background: #1A5276;">
+                            <div class="stat-label">Total Invoices</div>
+                            <div class="stat-value">432,000</div>
+                            <div class="stat-unit">AFN</div>
+                        </div>
+                        <div class="stat-card" style="background: #27AE60;">
+                            <div class="stat-label">Paid Amount</div>
+                            <div class="stat-value">100</div>
+                            <div class="stat-unit">AFN</div>
+                        </div>
+                        <div class="stat-card" style="background: #F39C12;">
+                            <div class="stat-label">Discount</div>
+                            <div class="stat-value">100</div>
+                            <div class="stat-unit">AFN</div>
+                        </div>
+                        <div class="stat-card" style="background: #E74C3C;">
+                            <div class="stat-label">Balance</div>
+                            <div class="stat-value">431,800</div>
+                            <div class="stat-unit">AFN</div>
+                        </div>
+                    </div>
+
+                    <div class="info-grid" style="grid-template-columns: 1fr 1fr;">
+                        <div>
+                            <h4 style="margin-bottom: 15px;">📋 Recent Invoices</h4>
+    <table class="table"><thead><tr><th>Service</th><th>Amount</th><th>Date</th></tr></thead><tbody><tr><td>ایمپلنت</td><td>25,000</td><td>2026-05-23</td></tr><tr><td>ایمپلنت</td><td>25,000</td><td>2026-05-23</td></tr><tr><td>ایمپلنت</td><td>25,000</td><td>2026-05-23</td></tr><tr><td>ایمپلنت</td><td>25,000</td><td>2026-05-23</td></tr><tr><td>ایمپلنت</td><td>25,000</td><td>2026-05-23</td></tr></tbody></table>
+                        </div>
+                        <div>
+                            <h4 style="margin-bottom: 15px;">💰 Recent Payments</h4>
+    <p>No payments recorded</p>
+                        </div>
+                    </div>
+                </div>
+    
+                <div class="section">
+                    <div class="section-title">📁 Documents & Images</div>
+                    
+                    <div class="info-grid" style="grid-template-columns: repeat(3, 1fr);">
+                        <div class="stat-card" style="background: #3498DB;">
+                            <div class="stat-label">Total Files</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat-card" style="background: #F39C12;">
+                            <div class="stat-label">File Types</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat-card" style="background: #1A5276;">
+                            <div class="stat-label">Last Upload</div>
+                            <div class="stat-value">---</div>
+                        </div>
+                    </div>
+    <p>No files uploaded.</p></div>
+                <div class="signature">
+                    <div style="text-align: center; width: 100%;">
+                        <div style="font-weight: 700; margin-bottom: 5px; color: #1A5276;">Seal & Signature</div>
+                        <div style="font-size: 20px; font-weight: 700; color: #F39C12;">Osman Muslim Clinic</div>
+                        <div style="margin-top: 10px; width: 200px; height: 2px; background: linear-gradient(90deg, transparent, #F39C12, transparent); margin: 10px auto;"></div>
+                        <div style="display: flex; justify-content: center; gap: 30px; margin-top: 10px;">
+                            <div>
+                                <div style="font-size: 12px; color: #2C3E50;">Print Date</div>
+                                <div style="font-weight: 500;">2026/05/27</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 12px; color: #2C3E50;">Report Code</div>
+                                <div style="font-weight: 500;">GR-20260527-1</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer">
+                <div>🦷 Osman Muslim Dental Clinic - Electronic Health Record System</div>
+                <div class="footer-text">This report is automatically generated by the EHR system</div>
+            </div>
+        </div>
+    </body>
+    </html>
